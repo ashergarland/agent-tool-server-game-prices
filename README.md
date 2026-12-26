@@ -23,6 +23,10 @@ Prices are integer US cents returned by PriceCharting. Conditions are emitted on
 supplies them. Estimates are not guaranteed sale values and make no claims about historical sales,
 comparable sales, or market liquidity.
 
+See the [game prices capability specification](docs/capability-specification.md) for rule IDs,
+verified local behavior, transport/configuration boundaries, examples, and unresolved contract
+gaps.
+
 ## Architecture
 
 ```text
@@ -63,9 +67,10 @@ replicas.
 
 ## Matching and estimates
 
-Matching precedence is exact PriceCharting ID, exact UPC, then ranked normalized title and platform.
-Conflicts, close candidates, weak matches, and unavailable requested conditions are not silently
-resolved. Match confidence is not price confidence.
+Matching uses an exact PriceCharting ID or UPC when supplied, otherwise ranked normalized title and
+platform. If both ID and UPC are supplied, the ID is used without cross-checking the UPC. Platform,
+edition, region, and exact-lookup condition conflicts can produce ambiguity; title-based condition
+availability is not considered during matching. Match confidence is not price confidence.
 
 Collection estimates exclude ambiguous, unmatched, and condition-unavailable entries from the
 included total and report coverage counts. Enable them only when the negotiated PriceCharting
